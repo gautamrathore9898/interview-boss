@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Interview Boss</title>
+  <meta name="description" content="Practise real interview questions against four bosses and win your offer letter.">
+  <meta name="theme-color" content="#0b1533">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffb52e'/%3E%3Cpath d='M12 7h8l-2 5 3 10-5 4-5-4 3-10z' fill='%230b1533'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+
+    <!-- Start -->
+    <section class="screen" id="screen-start" hidden>
+      <header class="hero">
+        <div class="lineup" id="lineup" aria-hidden="true"></div>
+        <h1 tabindex="-1">Interview <span>Boss</span></h1>
+        <p class="tagline">Can you crack the interview?</p>
+        <p class="proof" id="stats-line" role="status">Checking if the boss is in…</p>
+      </header>
+
+      <p class="challenge" id="challenge-banner" hidden></p>
+
+      <div class="card">
+        <h2 id="role-label">Choose your role</h2>
+        <div class="choices two" id="role-choices" role="group" aria-labelledby="role-label"></div>
+        <h2 id="diff-label">Choose your experience</h2>
+        <div class="choices three" id="diff-choices" role="group" aria-labelledby="diff-label"></div>
+        <label class="field" for="name-input">Name for the leaderboard <span>(optional)</span></label>
+        <input id="name-input" type="text" maxlength="24" autocomplete="nickname" placeholder="Guest">
+        <button class="btn primary" id="start-btn" type="button">Start interview</button>
+        <p class="best" id="best-line"></p>
+      </div>
+
+      <div class="card daily">
+        <div>
+          <h2>Daily Challenge</h2>
+          <p id="daily-line"></p>
+        </div>
+        <button class="btn teal" id="daily-btn" type="button">Play today's 5</button>
+      </div>
+
+      <div class="card">
+        <h2>Top candidates</h2>
+        <ol class="board" id="board-preview"></ol>
+        <button class="btn ghost" id="board-btn" type="button">See full leaderboard</button>
+      </div>
+    </section>
+
+    <!-- Before each boss -->
+    <section class="screen centred" id="screen-levelup" hidden>
+      <p class="cleared" id="lv-cleared"></p>
+      <h1 id="lv-title" tabindex="-1"></h1>
+      <div class="stage big" id="lv-stage"></div>
+      <blockquote class="bubble" id="lv-line"></blockquote>
+      <p class="muted" id="lv-info"></p>
+      <ol class="route" id="lv-route" aria-label="Interview rounds"></ol>
+      <button class="btn primary" id="lv-btn" type="button">Enter the cabin</button>
+    </section>
+
+    <!-- Question, with the tip sheet on top after each answer -->
+    <section class="screen" id="screen-question" hidden>
+      <div id="q-main">
+        <div class="hud">
+          <button class="icon-btn" id="pause-btn" type="button" aria-label="Pause">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+          </button>
+          <div class="hud-mid">
+            <p id="q-level"></p>
+            <div class="pips" id="q-pips" role="img"></div>
+          </div>
+          <p class="score"><span id="q-score">0</span> pts<b id="q-gain" aria-hidden="true"></b></p>
+        </div>
+        <div class="meter" id="conf" role="meter" aria-label="Confidence" aria-valuemin="0" aria-valuemax="100">
+          <span>Confidence</span>
+          <div class="track"><i id="conf-bar"></i></div>
+          <b id="conf-num"></b>
+        </div>
+
+        <div class="q-grid">
+          <div class="cabin">
+            <div class="stage" id="q-stage"></div>
+            <p class="bubble" id="q-line" aria-live="polite"></p>
+            <p class="offer-live" id="q-offer" hidden></p>
+          </div>
+          <div class="q-side">
+            <div class="timer" id="timer"><div class="track"><i id="timer-bar"></i></div><b id="timer-num" role="timer"></b></div>
+            <h1 class="question" id="q-text" tabindex="-1"></h1>
+            <div class="options" id="q-options"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet" id="tip-sheet" role="region" aria-labelledby="tip-verdict" hidden>
+        <h2 id="tip-verdict"></h2>
+        <p class="right-answer" id="tip-answer"></p>
+        <p class="tip"><strong>Best answer tip</strong><span id="tip-text"></span></p>
+        <button class="btn primary" id="next-btn" type="button">Next</button>
+      </div>
+    </section>
+
+    <!-- Offer letter -->
+    <section class="screen" id="screen-offer" hidden>
+      <article class="letter">
+        <p class="letterhead">Boss &amp; Co. <span id="offer-date"></span></p>
+        <h1 tabindex="-1" id="offer-heading">Offer Letter</h1>
+        <p id="offer-intro"></p>
+        <p class="amount"><span id="offer-amount"></span> LPA</p>
+        <p class="grade">Title earned: <strong id="offer-title"></strong></p>
+        <dl id="offer-stats"></dl>
+        <p class="stamp" aria-hidden="true">Selected</p>
+        <p class="fine">A game result, not a real job offer.</p>
+      </article>
+      <div class="actions" id="offer-actions"></div>
+      <details class="card review" id="offer-review"></details>
+    </section>
+
+    <!-- Rejected -->
+    <section class="screen centred" id="screen-rejected" hidden>
+      <div class="stage big" id="rej-stage"></div>
+      <h1 tabindex="-1">Rejected</h1>
+      <p class="muted">Your confidence reached zero. "Koi baat nahi, next time pakka." Read the tips below and try again.</p>
+      <dl class="stats" id="rej-stats"></dl>
+      <div class="actions" id="rej-actions"></div>
+      <details class="card review" id="rej-review"></details>
+    </section>
+
+    <!-- Leaderboard -->
+    <section class="screen" id="screen-leaderboard" hidden>
+      <div class="bar">
+        <button class="icon-btn" id="board-back" type="button" aria-label="Back to start">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <h1 tabindex="-1">Leaderboard</h1>
+      </div>
+      <div class="choices two" id="board-tabs" role="group" aria-label="Leaderboard type"></div>
+      <p class="muted" id="board-note"></p>
+      <div class="card"><ol class="board" id="board-full" aria-live="polite"></ol></div>
+    </section>
+  </main>
+
+  <div class="waking" id="waking" role="status" hidden>
+    <div class="stage big" id="wake-stage"></div>
+    <p id="wake-title"></p>
+    <p class="muted" id="wake-note"></p>
+  </div>
+
+  <dialog id="pause-dialog" aria-labelledby="pause-title">
+    <h2 id="pause-title">Chai break</h2>
+    <p>The timer is paused. If you leave now, this interview will not be saved.</p>
+    <button class="btn primary" id="resume-btn" type="button">Resume</button>
+    <button class="btn ghost" id="quit-btn" type="button">Leave interview</button>
+  </dialog>
+
+  <dialog id="error-dialog" aria-labelledby="error-title">
+    <h2 id="error-title">The boss is not answering</h2>
+    <p id="error-text"></p>
+    <button class="btn primary" id="retry-btn" type="button">Try again</button>
+    <button class="btn ghost" id="error-home-btn" type="button">Go to start</button>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <noscript>Please turn on JavaScript to play Interview Boss.</noscript>
+  <script src="app.js"></script>
+</body>
+</html>

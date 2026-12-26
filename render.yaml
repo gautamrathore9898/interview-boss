@@ -1,0 +1,19 @@
+# Render Blueprint. When creating the Blueprint, set the path to backend/render.yaml
+services:
+  - type: web
+    name: interview-boss-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: DATABASE_URL
+        sync: false # Render asks for this value when you create the service
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: SEED_ON_START
+        value: "true"
